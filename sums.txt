@@ -1,0 +1,2 @@
+9340511e1bb2223d0c1344f008e009d3e0f97ca5f9028a1666fdeb519fc925d3  PokeMongle-v5.2.0-Android.apk
+ebdff452770a93795c6495c20c27992df455f1e906256ddaf079a0e0dd911dfa  PokeMongle-v5.2.0-Windows.zip
