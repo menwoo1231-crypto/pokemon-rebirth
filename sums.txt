@@ -1,0 +1,2 @@
+5ef31f4425f1d55343e6ec2dedf1b8db3a8f8cbd9c07a730fa62e374f39dfad9  PokeMongle-v7.4.0-Android.apk
+7dbbf88c38a9b9276825eedfe6ab596b084689cb2c87d3dfe9bf908a47b687bd  PokeMongle-v7.4.0-Windows.zip

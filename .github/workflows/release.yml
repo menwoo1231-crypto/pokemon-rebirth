@@ -1,0 +1,24 @@
+name: 배포
+on:
+  push:
+    branches: [upload]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 나눠 보낸 파일을 합치고 확인
+        run: |
+          mkdir out
+          while read -r _ name; do cat "files/$name".part* > "out/$name"; done < sums.txt
+          (cd out && sha256sum -c ../sums.txt)
+      - name: Releases에 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          V=$(cat version.txt)
+          gh release delete "$V" --yes --cleanup-tag || true
+          gh release create "$V" out/* --target "$BASE" --title "포켓몽글 $V" --notes-file notes.md --latest
